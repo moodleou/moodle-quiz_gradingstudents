@@ -130,7 +130,7 @@ class quiz_gradingstudents_ou_confirmation_code {
      * @param string $module from quiz idnumbe.
      * @param string $pres from quiz idnumbe.
      * @param stdClass|cm_info $cm quiz cm
-     * @param stdClass $user user.
+     * @param stdClass $user user - only id used.
      * @return string[] array with two elements, [$module, $pres].
      */
     public static function update_for_variant(string $module, string $pres, $cm, stdClass $user): array {
