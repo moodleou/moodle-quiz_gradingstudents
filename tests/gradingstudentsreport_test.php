@@ -15,12 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Unit tests for {@link quiz_gradingstudents_report}
+ * Unit tests for quiz_gradingstudents_report.
  *
  * @package    quiz_gradingstudents
  * @copyright  2013 The Open University
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace quiz_gradingstudents;
 
 use advanced_testcase;
@@ -35,7 +36,7 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/quiz/report/gradingstudents/report.php');
 
 /**
- * Unit tests for {@link quiz_gradingstudents_report}
+ * Unit tests for quiz_gradingstudents_report.
  *
  * @copyright  2013 The Open University
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -111,7 +112,8 @@ final class gradingstudentsreport_test extends advanced_testcase {
             $attemptobj->process_submitted_actions($timestamp + 300, false, [
                 1 => ['answer' => 'My essay by ' . $student->firstname, 'answerformat' => FORMAT_PLAIN],
                 2 => ['answer' => true]]);
-            $attemptobj->process_finish($timestamp + 600, false);
+            $attemptobj->process_submit($timestamp + 600, false);
+            $attemptobj->process_grade_submission($timestamp + 600);
             if ($alreadymanuallygraded) {
                 continue;
             }
@@ -195,5 +197,28 @@ final class gradingstudentsreport_test extends advanced_testcase {
             $this->assertEquals($expected[$index]['userid'], $r->userid);
             $index++;
         }
+    }
+
+    /**
+     * Only users who can grade the quiz can use the report.
+     *
+     * @covers \quiz_gradingstudents_report::has_permission
+     */
+    public function test_has_permission(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $quiz = $generator->create_module('quiz', ['course' => $course->id]);
+        $context = \context_module::instance($quiz->cmid);
+        $teacher = $generator->create_and_enrol($course, 'editingteacher');
+        $student = $generator->create_and_enrol($course, 'student');
+        $report = new \quiz_gradingstudents_report();
+
+        $this->setUser($teacher);
+        $report->has_permission($context);
+
+        $this->setUser($student);
+        $this->expectException(\required_capability_exception::class);
+        $report->has_permission($context);
     }
 }

@@ -28,15 +28,15 @@ use local_oudataload\backend;
  */
 class quiz_gradingstudents_ou_confirmation_code {
     /** @var int value used in the calculation. */
-    const HASH_START = 5381;
+    public const HASH_START = 5381;
     /** @var int value used in the calculation. */
-    const MODULUS    = 882377;
+    public const MODULUS    = 882377;
     /** @var int value used in the calculation. */
-    const NUM_CHARS  = 21;
+    public const NUM_CHARS  = 21;
     /** @var string characters used to display the code. */
-    const CODE_CHARS = 'BCDFGHJKLMNPQRSTVWXYZ';
+    public const CODE_CHARS = 'BCDFGHJKLMNPQRSTVWXYZ';
     /** @var int value used in the calculation. */
-    const NUM_CODES  = 194481; // This equals 21*21*21*21.
+    public const NUM_CODES  = 194481; // This equals 21*21*21*21.
 
     /**
      * Can a quiz with this idnumber have a confirmation code?

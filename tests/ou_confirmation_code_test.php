@@ -21,7 +21,7 @@ use advanced_testcase;
 use local_oudataload\util;
 
 /**
- * Unit tests for {@link quiz_grading_students_exam_confirmation_code}
+ * Unit tests for quiz_gradingstudents_ou_confirmation_code.
  *
  * @package   quiz_gradingstudents
  * @copyright 2013 The Open University

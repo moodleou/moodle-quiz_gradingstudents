@@ -18,7 +18,6 @@ namespace quiz_gradingstudents;
 
 use mod_quiz\local\reports\attempts_report_options;
 
-
 /**
  * This file defines the options for the quiz gradingstudents report.
  *
@@ -62,10 +61,10 @@ class report_display_options extends attempts_report_options {
     /**
      * Construct display options.
      *
-     * @param $mode
-     * @param $quiz
-     * @param $cm
-     * @param $course
+     * @param string $mode which report these options are for.
+     * @param \stdClass $quiz the settings for the quiz being reported on.
+     * @param \stdClass $cm the course module objects for the quiz being reported on.
+     * @param \stdClass $course the course settings for the course this quiz is in.
      */
     public function __construct($mode, $quiz, $cm, $course) {
         parent::__construct($mode, $quiz, $cm, $course);

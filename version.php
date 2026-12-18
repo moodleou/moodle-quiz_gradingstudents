@@ -24,13 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2022031100;
-$plugin->requires  = 2020061500;
+$plugin->version   = 2026121800;
+$plugin->requires  = 2026042000; // Requires Moodle 5.2.0.
 $plugin->cron      = 0;
 $plugin->component = 'quiz_gradingstudents';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = 'v1.9 for Moodle 3.9+';
-
-$plugin->dependencies = ['local_oudataload' => ANY_VERSION];
+$plugin->release   = 'v2.0 for Moodle 5.3+';
+$plugin->supported = [502, 503];
 
 $plugin->outestssufficient = true;

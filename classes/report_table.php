@@ -38,14 +38,14 @@ class report_table extends attempts_report_table {
     /**
      * Construct the report table.
      *
-     * @param $quiz
-     * @param $context
-     * @param $qmsubselect
-     * @param report_display_options $options
-     * @param \core\dml\sql_join $groupstudentsjoins
-     * @param \core\dml\sql_join $studentsjoins
-     * @param $questions
-     * @param $reporturl
+     * @param \stdClass $quiz the quiz settings.
+     * @param \context_module $context the quiz context.
+     * @param string $qmsubselect SQL to pick out the attempt that counts for each user.
+     * @param report_display_options $options the report display options.
+     * @param \core\dml\sql_join $groupstudentsjoins students in the current group.
+     * @param \core\dml\sql_join $studentsjoins all the students.
+     * @param array $questions the questions in the quiz.
+     * @param moodle_url $reporturl the URL of the report.
      */
     public function __construct(
         $quiz,
@@ -109,8 +109,8 @@ class report_table extends attempts_report_table {
     /**
      * Define the table column, headers and sorting.
      *
-     * @param $allowedjoins
-     * @param $options
+     * @param \core\dml\sql_join $allowedjoins the users whose attempts can be shown.
+     * @param report_display_options $options the report display options.
      */
     public function define_table($allowedjoins, $options): void {
 
@@ -311,7 +311,9 @@ class report_table extends attempts_report_table {
     /**
      * Display the UI for grading or regrading questions.
      *
-     * @param string $grade the type of slots to grade, e.g. 'needsgrading'.
+     * @param report_display_options $options the report display options.
+     * @param string|null $grade the type of slots to grade, e.g. 'needsgrading'.
+     * @param \core\dml\sql_join $allowedjoins the users whose attempts can be shown.
      */
     public function display_grading_interface(report_display_options $options, $grade, $allowedjoins) {
         global $OUTPUT, $PAGE;
@@ -468,6 +470,9 @@ class report_table extends attempts_report_table {
 
     /**
      * Return an array of quiz attempts with all relevant information for each attempt.
+     *
+     * @param array $quizattempts the quiz attempt rows from the table query.
+     * @return array the attempts, with question counts added, keyed by uniqueid.
      */
     protected function get_formatted_student_attempts($quizattempts) {
         if (!$quizattempts) {

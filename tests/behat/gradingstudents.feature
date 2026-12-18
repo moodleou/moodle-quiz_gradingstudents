@@ -151,5 +151,5 @@ Feature: Grading by students
       |   1  | Duck     |
     When I am on the "Quiz 1" "quiz_gradingstudents > Report" page logged in as "marker"
     Then I should see "Quiz 1"
-    And I should see "Separate groups: All participants"
+    And I should see "All participants"
     And I should see "Sorry, but you need to be part of a group to see this page."

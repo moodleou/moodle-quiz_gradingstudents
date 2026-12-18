@@ -36,7 +36,7 @@ class quiz_gradingstudents_report extends attempts_report {
         global $OUTPUT;
         // Check permissions.
         $this->context = context_module::instance($cm->id);
-        require_capability('mod/quiz:grade', $this->context);
+        $this->has_permission($this->context);
 
         // Get the URL options.
         $options = new report_display_options('gradingstudents', $quiz, $cm, $course);
@@ -74,7 +74,12 @@ class quiz_gradingstudents_report extends attempts_report {
             echo quiz_no_questions_message($quiz, $cm, $this->context);
         } else if (!$options->usageid) {
             $table->define_table($allowedjoins, $options);
-            if (groups_get_activity_groupmode($cm)) {
+            if (method_exists($this, 'print_action_bar')) {
+                // Moodle 5.3+: the report selector and group selector are in the report navigation bar.
+                // No user search or initials filter (null options), as these could show student names
+                // to users who are not allowed to see them (quiz/grading:viewstudentnames).
+                $this->print_action_bar('gradingstudents', null, $cm, $options->get_url());
+            } else if (groups_get_activity_groupmode($cm)) {
                 // Groups is being used.
                 groups_print_activity_menu($cm, $table->baseurl);
             }
@@ -100,6 +105,18 @@ class quiz_gradingstudents_report extends attempts_report {
             $table->display_grading_interface($options, $grade, $allowedjoins);
         }
         return true;
+    }
+
+    /**
+     * Check the user can access this report.
+     *
+     * Also called by the mod_quiz_get_users_in_report web service from Moodle 5.3.
+     * No #[\Override]: the parent method only exists from Moodle 5.3, and the attribute is a fatal error before that.
+     *
+     * @param context $context the quiz context.
+     */
+    public function has_permission(context $context): void {
+        require_capability('mod/quiz:grade', $context);
     }
 
     /**
@@ -147,6 +164,7 @@ class quiz_gradingstudents_report extends attempts_report {
     /**
      * Return the base URL of the report.
      *
+     * @param stdClass|cm_info $cm the course-module for the quiz.
      * @return moodle_url the URL.
      */
     public static function base_url($cm) {
